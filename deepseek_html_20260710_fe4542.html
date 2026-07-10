@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER PLATFORMER - Cheat Matrix Active</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --cyan: #00ffff;
+            --pink: #ff007f;
+            --purple: #8a2be2;
+            --green: #00ff00;
+            --yellow: #ffff00;
+            --dark-panel: #0a0a0f;
+            --border-glow: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Courier New', 'Consolas', 'Monaco', 'Liberation Mono', monospace;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 980px;
+            padding: 8px;
+            position: relative;
+        }
+
+        .top-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: #0a0a0f;
+            border: 1px solid #1a1a2e;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.08), 0 0 40px rgba(138, 43, 226, 0.05);
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 8px;
+            border-right: 1px solid #1a1a2e;
+        }
+        .toolbar-group:last-child {
+            border-right: none;
+        }
+
+        .toolbar-label {
+            color: #00ffff;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            white-space: nowrap;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            white-space: nowrap;
+            position: relative;
+            background: #111118;
+            color: #ccc;
+        }
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(0, 255, 255, 0.25);
+            color: #fff;
+        }
+        button:active {
+            transform: scale(0.96);
+            transition: transform 0.05s;
+        }
+
+        .btn-play {
+            border-color: #00ffff;
+            color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+        .btn-play.active-mode {
+            background: #00ffff;
+            color: #000;
+            box-shadow: 0 0 24px rgba(0, 255, 255, 0.6);
+            animation: pulse-cyan 1.8s ease-in-out infinite;
+        }
+        @keyframes pulse-cyan {
+            0%,
+            100% {
+                box-shadow: 0 0 18px rgba(0, 255, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 36px rgba(0, 255, 255, 0.9);
+            }
+        }
+
+        .btn-editor {
+            border-color: #ff007f;
+            color: #ff007f;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+        }
+        .btn-editor.active-mode {
+            background: #ff007f;
+            color: #000;
+            box-shadow: 0 0 24px rgba(255, 0, 127, 0.6);
+            animation: pulse-pink 1.8s ease-in-out infinite;
+        }
+        @keyframes pulse-pink {
+            0%,
+            100% {
+                box-shadow: 0 0 18px rgba(255, 0, 127, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 36px rgba(255, 0, 127, 0.9);
+            }
+        }
+
+        .btn-asset {
+            border-color: #333;
+            color: #aaa;
+            font-size: 10px;
+            padding: 6px 10px;
+            min-width: 56px;
+            text-align: center;
+        }
+        .btn-asset.selected-asset {
+            border-color: #8a2be2;
+            background: #1a1030;
+            color: #c084fc;
+            box-shadow: 0 0 14px rgba(138, 43, 226, 0.5);
+        }
+        .btn-asset:hover {
+            border-color: #8a2be2;
+            box-shadow: 0 0 14px rgba(138, 43, 226, 0.35);
+        }
+
+        .btn-reset {
+            border-color: #ff3333;
+            color: #ff5555;
+            font-size: 10px;
+            padding: 6px 12px;
+        }
+        .btn-reset:hover {
+            box-shadow: 0 0 20px rgba(255, 50, 50, 0.5);
+            border-color: #ff5555;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            border: 2px solid #1a1a2e;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.12), 0 0 80px rgba(138, 43, 226, 0.08), 0 8px 32px rgba(0, 0, 0, 0.6);
+            background: #000;
+            width: 100%;
+            max-width: 960px;
+            aspect-ratio: 16/9;
+        }
+        .canvas-wrapper canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: auto;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 18px;
+            padding: 6px 14px;
+            font-size: 10px;
+            color: #555;
+            letter-spacing: 1px;
+            width: 100%;
+            max-width: 960px;
+            justify-content: flex-end;
+            margin-top: 2px;
+        }
+        .status-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 4px;
+        }
+        .status-dot.saved {
+            background: #00ff00;
+            box-shadow: 0 0 6px #00ff00;
+        }
+        .status-dot.unsaved {
+            background: #ffaa00;
+            box-shadow: 0 0 6px #ffaa00;
+        }
+
+        /* Permanent Cheat Matrix Panel */
+        #permanent-cheat-hud {
+            position: fixed;
+            right: 20px;
+            top: 80px;
+            width: 280px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #ff007f;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+            padding: 15px;
+            font-family: monospace;
+            z-index: 99999;
+            border-radius: 4px;
+            color: #ccc;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        #permanent-cheat-hud h3 {
+            color: #00ff00;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-shadow: 0 0 8px #00ff00;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #00ff00;
+            padding-bottom: 5px;
+        }
+        .cheat-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .cheat-row label {
+            flex: 1;
+            color: #aaa;
+        }
+        .cheat-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #ff007f;
+            cursor: pointer;
+        }
+        .cheat-row input[type="range"] {
+            width: 100px;
+            background: #1a1a2e;
+            accent-color: #00ffff;
+            height: 4px;
+        }
+        .cheat-row span {
+            color: #00ffff;
+            margin-left: 5px;
+            font-size: 10px;
+            width: 40px;
+            display: inline-block;
+            text-align: right;
+        }
+        .cheat-btn {
+            width: 100%;
+            padding: 8px 0;
+            margin-top: 8px;
+            background: #1a1030;
+            border: 1px solid #8a2be2;
+            color: #c084fc;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.2s;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 10px;
+        }
+        .cheat-btn:hover {
+            background: #2a1a4a;
+            box-shadow: 0 0 16px rgba(138, 43, 226, 0.5);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="top-toolbar" id="toolbar">
+            <div class="toolbar-group">
+                <span class="toolbar-label">MODE</span>
+                <button class="btn-play active-mode" id="btnPlayMode" title="Play Mode">▶ PLAY</button>
+                <button class="btn-editor" id="btnEditorMode" title="Level Editor Mode">✎ EDITOR</button>
+            </div>
+            <div class="toolbar-group" id="assetToolGroup" style="display:none;">
+                <span class="toolbar-label">ASSET</span>
+                <button class="btn-asset selected-asset" data-asset="platform">PLAT</button>
+                <button class="btn-asset" data-asset="spike">SPIKE</button>
+                <button class="btn-asset" data-asset="orb">ORB</button>
+                <button class="btn-asset" data-asset="booster">BOOST</button>
+                <button class="btn-asset" data-asset="laser">LASER</button>
+                <button class="btn-asset" data-asset="portal">PORTAL</button>
+            </div>
+            <div class="toolbar-group">
+                <button class="btn-reset" id="btnResetMap" title="Reset map to default">↺ RESET MAP</button>
+            </div>
+        </div>
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+        <div class="status-bar">
+            <span id="saveStatus"><span class="status-dot saved"></span>LEVEL SAVED</span>
+            <span id="editorInfo" style="display:none;">SCROLL WHEEL TO PAN | L‑CLICK PLACE | R‑CLICK DELETE</span>
+        </div>
+    </div>
+
+    <!-- Permanent Cheat HUD -->
+    <div id="permanent-cheat-hud">
+        <h3>=== CHEAT MATRIX ===</h3>
+        <div class="cheat-row">
+            <label>God Mode</label>
+            <input type="checkbox" id="cheatGod">
+        </div>
+        <div class="cheat-row">
+            <label>Fly / NoClip</label>
+            <input type="checkbox" id="cheatFly">
+        </div>
+        <div class="cheat-row">
+            <label>Infinite Dash</label>
+            <input type="checkbox" id="cheatDash">
+        </div>
+        <div class="cheat-row">
+            <label>Speed Multiplier</label>
+            <input type="range" id="cheatSpeedMult" min="1" max="5" step="0.1" value="1">
+            <span id="speedMultValue">1.0x</span>
+        </div>
+        <div class="cheat-row">
+            <label>Jump Force</label>
+            <input type="range" id="cheatJumpMult" min="1" max="3" step="0.1" value="1">
+            <span id="jumpMultValue">1.0x</span>
+        </div>
+        <button class="cheat-btn" id="btnTeleport">⚡ Teleport to Finish</button>
+        <button class="cheat-btn" id="btnOrbMagnet">🧲 Vacuum Orbs</button>
+    </div>
+
+    <script>
+        (function() {
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+
+            const INTERNAL_WIDTH = 960;
+            const INTERNAL_HEIGHT = 540;
+            canvas.width = INTERNAL_WIDTH;
+            canvas.height = INTERNAL_HEIGHT;
+
+            const GRID_SIZE = 30;
+            const LEVEL_WIDTH = 5200;
+            const GRAVITY = 0.55;
+            const MAX_FALL_SPEED = 14;
+            const PLAYER_ACCEL = 0.7;
+            const PLAYER_FRICTION = 0.82;
+            const PLAYER_MAX_SPEED = 6.5;
+            const JUMP_VELOCITY = -10.5;
+            const DOUBLE_JUMP_VELOCITY = -9.5;
+            const WALL_JUMP_VELOCITY_X = 8;
+            const WALL_JUMP_VELOCITY_Y = -9;
+            const WALL_SLIDE_SPEED = 2.5;
+            const DASH_SPEED = 18;
+            const DASH_FRAMES = 10;
+            const DASH_JUMP_WINDOW = 6;
+            const PLAYER_WIDTH = 22;
+            const PLAYER_HEIGHT = 36;
+            const LASER_CYCLE_FRAMES = 120;
+            const BOOSTER_LAUNCH_VELOCITY = -15;
+
+            let gameMode = 'play';
+            let selectedAsset = 'platform';
+            let cameraX = 0;
+            let targetCameraX = 0;
+            let editorCameraX = 0;
+            let globalFrameCount = 0;
+            let deathCount = 0;
+            let inputsThisRun = 0;
+            let inputTimestamps = [];
+            let bestCompletionFrames = Infinity;
+            let ghostPath = null;
+            let currentRunPath = [];
+            let runFrameIndex = 0;
+            let victoryActive = false;
+            let victoryTimer = 0;
+            let deathFlashAlpha = 0;
+            let playerInvincibleFrames = 0;
+
+            // Cheat settings from HUD
+            const cheatSettings = {
+                god: false,
+                fly: false,
+                infiniteDash: false,
+                speedMult: 1.0,
+                jumpMult: 1.0,
+                maxJumps: 2
+            };
+
+            let levelData = {
+                platforms: [],
+                spikes: [],
+                orbs: [],
+                boosters: [],
+                lasers: [],
+                portal: null,
+                playerSpawn: { x: 80, y: 400 }
+            };
+
+            let player = {
+                x: 80,
+                y: 400,
+                vx: 0,
+                vy: 0,
+                width: PLAYER_WIDTH,
+                height: PLAYER_HEIGHT,
+                grounded: false,
+                doubleJumpAvailable: false,
+                jumpsLeft: 2,
+                wallSliding: false,
+                wallSide: null,
+                facingRight: true,
+                dashing: false,
+                dashFramesRemaining: 0,
+                dashDirection: 1,
+                dashTrail: [],
+                dashJumpWindowFrames: 0,
+                alive: true
+            };
+
+            let keys = {};
+            let keysJustPressed = {};
+            let mouseWorldX = 0;
+            let mouseWorldY = 0;
+            let mouseOnCanvas = false;
+            let mouseButtonDown = { left: false, right: false };
+
+            function createDefaultLevel() {
+                const data = {
+                    platforms: [],
+                    spikes: [],
+                    orbs: [],
+                    boosters: [],
+                    lasers: [],
+                    portal: { x: 4980, y: 360, width: 60, height: 60 },
+                    playerSpawn: { x: 80, y: 400 }
+                };
+
+                const addPlatform = (x, y, w, h) => data.platforms.push({ x, y, width: w, height: h });
+                const addSpike = (x, y) => data.spikes.push({ x, y, width: GRID_SIZE, height: GRID_SIZE });
+                const addOrb = (x, y) => data.orbs.push({ x, y, collected: false });
+                const addBooster = (x, y) => data.boosters.push({ x, y, width: GRID_SIZE, height: GRID_SIZE });
+                const addLaser = (x, y, w) => data.lasers.push({ x, y, width: w || 90, height: 5 });
+
+                for (let gx = 0; gx < 14; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+                addPlatform(14 * GRID_SIZE, 420, GRID_SIZE, GRID_SIZE);
+                addPlatform(15 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                addPlatform(16 * GRID_SIZE, 360, GRID_SIZE, GRID_SIZE);
+                addPlatform(17 * GRID_SIZE, 360, GRID_SIZE, GRID_SIZE);
+                addPlatform(18 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                addPlatform(19 * GRID_SIZE, 420, GRID_SIZE, GRID_SIZE);
+                for (let gx = 20; gx < 28; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+
+                addSpike(12 * GRID_SIZE, 420);
+                addSpike(13 * GRID_SIZE, 420);
+
+                addOrb(10 * GRID_SIZE + 8, 410);
+                addOrb(16 * GRID_SIZE + 8, 320);
+                addOrb(17 * GRID_SIZE + 8, 320);
+
+                addBooster(22 * GRID_SIZE, 420);
+
+                for (let gx = 28; gx < 38; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+                addPlatform(35 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                addPlatform(36 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(37 * GRID_SIZE, 270, GRID_SIZE, GRID_SIZE);
+                addPlatform(38 * GRID_SIZE, 270, GRID_SIZE, GRID_SIZE);
+                addPlatform(39 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(40 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                for (let gx = 41; gx < 50; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+
+                addLaser(30 * GRID_SIZE, 420, 120);
+                addLaser(34 * GRID_SIZE, 360, 90);
+                addLaser(38 * GRID_SIZE, 240, 90);
+
+                addSpike(32 * GRID_SIZE, 420);
+                addSpike(33 * GRID_SIZE, 420);
+                addSpike(42 * GRID_SIZE, 420);
+                addSpike(43 * GRID_SIZE, 420);
+
+                addOrb(31 * GRID_SIZE + 8, 410);
+                addOrb(36 * GRID_SIZE + 8, 290);
+                addOrb(37 * GRID_SIZE + 8, 230);
+                addOrb(44 * GRID_SIZE + 8, 410);
+
+                addBooster(28 * GRID_SIZE, 420);
+                addBooster(46 * GRID_SIZE, 420);
+
+                for (let gx = 50; gx < 65; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+                addPlatform(55 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                addPlatform(56 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(57 * GRID_SIZE, 270, GRID_SIZE, GRID_SIZE);
+                addPlatform(58 * GRID_SIZE, 210, GRID_SIZE, GRID_SIZE);
+                addPlatform(59 * GRID_SIZE, 210, GRID_SIZE, GRID_SIZE);
+                addPlatform(60 * GRID_SIZE, 270, GRID_SIZE, GRID_SIZE);
+                addPlatform(61 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(62 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                for (let gx = 63; gx < 75; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+
+                addSpike(53 * GRID_SIZE, 420);
+                addSpike(54 * GRID_SIZE, 420);
+                addSpike(64 * GRID_SIZE, 420);
+                addSpike(65 * GRID_SIZE, 420);
+
+                addLaser(52 * GRID_SIZE, 420, 90);
+                addLaser(58 * GRID_SIZE, 180, 120);
+                addLaser(63 * GRID_SIZE, 420, 90);
+
+                addOrb(55 * GRID_SIZE + 8, 350);
+                addOrb(56 * GRID_SIZE + 8, 290);
+                addOrb(57 * GRID_SIZE + 8, 230);
+                addOrb(58 * GRID_SIZE + 8, 170);
+                addOrb(66 * GRID_SIZE + 8, 410);
+
+                addBooster(50 * GRID_SIZE, 420);
+                addBooster(68 * GRID_SIZE, 420);
+
+                for (let gx = 75; gx < 90; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+                addPlatform(80 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                addPlatform(81 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(82 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(83 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                for (let gx = 84; gx < 95; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+
+                addSpike(78 * GRID_SIZE, 420);
+                addSpike(79 * GRID_SIZE, 420);
+                addSpike(85 * GRID_SIZE, 420);
+
+                addLaser(77 * GRID_SIZE, 420, 90);
+                addLaser(82 * GRID_SIZE, 300, 90);
+
+                addOrb(80 * GRID_SIZE + 8, 350);
+                addOrb(81 * GRID_SIZE + 8, 290);
+                addOrb(86 * GRID_SIZE + 8, 410);
+
+                addBooster(75 * GRID_SIZE, 420);
+                addBooster(88 * GRID_SIZE, 420);
+
+                for (let gx = 95; gx < 110; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+                addPlatform(100 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                addPlatform(101 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(102 * GRID_SIZE, 270, GRID_SIZE, GRID_SIZE);
+                addPlatform(103 * GRID_SIZE, 270, GRID_SIZE, GRID_SIZE);
+                addPlatform(104 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(105 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                for (let gx = 106; gx < 120; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+
+                addSpike(98 * GRID_SIZE, 420);
+                addSpike(99 * GRID_SIZE, 420);
+                addSpike(108 * GRID_SIZE, 420);
+                addSpike(109 * GRID_SIZE, 420);
+
+                addLaser(97 * GRID_SIZE, 420, 90);
+                addLaser(102 * GRID_SIZE, 240, 120);
+                addLaser(107 * GRID_SIZE, 420, 90);
+
+                addOrb(100 * GRID_SIZE + 8, 350);
+                addOrb(101 * GRID_SIZE + 8, 290);
+                addOrb(102 * GRID_SIZE + 8, 230);
+                addOrb(103 * GRID_SIZE + 8, 230);
+                addOrb(110 * GRID_SIZE + 8, 410);
+
+                addBooster(95 * GRID_SIZE, 420);
+                addBooster(112 * GRID_SIZE, 420);
+
+                for (let gx = 120; gx < 140; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+                addPlatform(125 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                addPlatform(126 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(127 * GRID_SIZE, 270, GRID_SIZE, GRID_SIZE);
+                addPlatform(128 * GRID_SIZE, 210, GRID_SIZE, GRID_SIZE);
+                addPlatform(129 * GRID_SIZE, 210, GRID_SIZE, GRID_SIZE);
+                addPlatform(130 * GRID_SIZE, 270, GRID_SIZE, GRID_SIZE);
+                addPlatform(131 * GRID_SIZE, 330, GRID_SIZE, GRID_SIZE);
+                addPlatform(132 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                for (let gx = 133; gx < 150; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+
+                addSpike(123 * GRID_SIZE, 420);
+                addSpike(124 * GRID_SIZE, 420);
+                addSpike(135 * GRID_SIZE, 420);
+
+                addLaser(122 * GRID_SIZE, 420, 90);
+                addLaser(128 * GRID_SIZE, 180, 120);
+                addLaser(134 * GRID_SIZE, 420, 90);
+
+                addOrb(125 * GRID_SIZE + 8, 350);
+                addOrb(126 * GRID_SIZE + 8, 290);
+                addOrb(127 * GRID_SIZE + 8, 230);
+                addOrb(128 * GRID_SIZE + 8, 170);
+                addOrb(136 * GRID_SIZE + 8, 410);
+
+                addBooster(120 * GRID_SIZE, 420);
+                addBooster(138 * GRID_SIZE, 420);
+
+                for (let gx = 150; gx < 166; gx++) {
+                    addPlatform(gx * GRID_SIZE, 450, GRID_SIZE, GRID_SIZE);
+                }
+                addPlatform(158 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+                addPlatform(159 * GRID_SIZE, 360, GRID_SIZE, GRID_SIZE);
+                addPlatform(160 * GRID_SIZE, 360, GRID_SIZE, GRID_SIZE);
+                addPlatform(161 * GRID_SIZE, 390, GRID_SIZE, GRID_SIZE);
+
+                addSpike(155 * GRID_SIZE, 420);
+                addSpike(156 * GRID_SIZE, 420);
+
+                addLaser(154 * GRID_SIZE, 420, 90);
+                addLaser(160 * GRID_SIZE, 330, 90);
+
+                addOrb(158 * GRID_SIZE + 8, 350);
+                addOrb(159 * GRID_SIZE + 8, 320);
+                addOrb(160 * GRID_SIZE + 8, 320);
+
+                addBooster(150 * GRID_SIZE, 420);
+                addBooster(163 * GRID_SIZE, 420);
+
+                data.portal = { x: 4930, y: 360, width: 50, height: 50 };
+                data.playerSpawn = { x: 80, y: 400 };
+
+                return data;
+            }
+
+            function loadLevel() {
+                try {
+                    const saved = localStorage.getItem('cyberplatformer_level_v2');
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (parsed && parsed.platforms && Array.isArray(parsed.platforms) &&
+                            parsed.spikes && Array.isArray(parsed.spikes) &&
+                            parsed.orbs && Array.isArray(parsed.orbs) &&
+                            parsed.boosters && Array.isArray(parsed.boosters) &&
+                            parsed.lasers && Array.isArray(parsed.lasers) &&
+                            parsed.portal && parsed.playerSpawn) {
+                            levelData = parsed;
+                            resetOrbsCollectedState();
+                            return;
+                        }
+                    }
+                } catch (e) {}
+                levelData = createDefaultLevel();
+                resetOrbsCollectedState();
+                saveLevel();
+            }
+
+            function resetOrbsCollectedState() {
+                if (levelData.orbs) {
+                    levelData.orbs.forEach(orb => { orb.collected = false; });
+                }
+            }
+
+            function saveLevel() {
+                try {
+                    const saveData = {
+                        platforms: levelData.platforms,
+                        spikes: levelData.spikes,
+                        orbs: levelData.orbs.map(o => ({ x: o.x, y: o.y, collected: false })),
+                        boosters: levelData.boosters,
+                        lasers: levelData.lasers,
+                        portal: levelData.portal,
+                        playerSpawn: levelData.playerSpawn
+                    };
+                    localStorage.setItem('cyberplatformer_level_v2', JSON.stringify(saveData));
+                    updateSaveStatus(true);
+                } catch (e) {
+                    updateSaveStatus(false);
+                }
+            }
+
+            function resetToDefaultLevel() {
+                levelData = createDefaultLevel();
+                resetOrbsCollectedState();
+                saveLevel();
+                ghostPath = null;
+                bestCompletionFrames = Infinity;
+                respawnPlayer();
+                editorCameraX = 0;
+                cameraX = 0;
+                targetCameraX = 0;
+                updateSaveStatus(true);
+            }
+
+            function updateSaveStatus(saved) {
+                const el = document.getElementById('saveStatus');
+                if (saved) {
+                    el.innerHTML = '<span class="status-dot saved"></span>LEVEL SAVED';
+                } else {
+                    el.innerHTML = '<span class="status-dot unsaved"></span>SAVE PENDING';
+                }
+            }
+
+            function respawnPlayer() {
+                player.x = levelData.playerSpawn.x;
+                player.y = levelData.playerSpawn.y;
+                player.vx = 0;
+                player.vy = 0;
+                player.grounded = false;
+                player.doubleJumpAvailable = false;
+                player.jumpsLeft = cheatSettings.maxJumps;
+                player.wallSliding = false;
+                player.wallSide = null;
+                player.dashing = false;
+                player.dashFramesRemaining = 0;
+                player.dashTrail = [];
+                player.dashJumpWindowFrames = 0;
+                player.alive = true;
+                player.facingRight = true;
+                playerInvincibleFrames = 15;
+                currentRunPath = [];
+                runFrameIndex = 0;
+                victoryActive = false;
+                victoryTimer = 0;
+                deathFlashAlpha = 0;
+            }
+
+            function killPlayer() {
+                if (!player.alive) return;
+                if (cheatSettings.god) return;
+                if (playerInvincibleFrames > 0) return;
+                player.alive = false;
+                deathCount++;
+                deathFlashAlpha = 1.0;
+                currentRunPath = [];
+                runFrameIndex = 0;
+                setTimeout(() => {
+                    respawnPlayer();
+                    deathFlashAlpha = 0;
+                }, 280);
+            }
+
+            function triggerVictory() {
+                if (victoryActive) return;
+                victoryActive = true;
+                victoryTimer = 180;
+                const frames = runFrameIndex;
+                if (frames < bestCompletionFrames && currentRunPath.length > 10) {
+                    bestCompletionFrames = frames;
+                    ghostPath = [...currentRunPath];
+                }
+                currentRunPath = [];
+                runFrameIndex = 0;
+            }
+
+            function getPlayerBounds() {
+                return {
+                    left: player.x,
+                    right: player.x + player.width,
+                    top: player.y,
+                    bottom: player.y + player.height
+                };
+            }
+
+            function rectsOverlap(a, b) {
+                return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+            }
+
+            function getOverlapX(a, b) {
+                const overlapLeft = a.right - b.left;
+                const overlapRight = b.right - a.left;
+                if (overlapLeft < overlapRight) return { amount: overlapLeft, side: 'left' };
+                return { amount: overlapRight, side: 'right' };
+            }
+
+            function getOverlapY(a, b) {
+                const overlapTop = a.bottom - b.top;
+                const overlapBottom = b.bottom - a.top;
+                if (overlapTop < overlapBottom) return { amount: overlapTop, side: 'top' };
+                return { amount: overlapBottom, side: 'bottom' };
+            }
+
+            function resolvePlatformCollisions() {
+                if (cheatSettings.fly) return;
+                const pb = getPlayerBounds();
+                player.grounded = false;
+                player.wallSliding = false;
+                player.wallSide = null;
+
+                for (const plat of levelData.platforms) {
+                    const platBounds = { left: plat.x, right: plat.x + plat.width, top: plat.y, bottom: plat.y +
+                            plat.height };
+                    if (!rectsOverlap(pb, platBounds)) continue;
+
+                    const overlapX = getOverlapX(pb, platBounds);
+                    const overlapY = getOverlapY(pb, platBounds);
+
+                    if (overlapX.amount < overlapY.amount) {
+                        if (overlapX.side === 'left') {
+                            player.x = platBounds.left - player.width;
+                            player.vx = Math.min(player.vx, 0);
+                            if (keys['KeyA'] || keys['ArrowLeft']) {
+                                player.wallSliding = true;
+                                player.wallSide = 'left';
+                            }
+                        } else {
+                            player.x = platBounds.right;
+                            player.vx = Math.max(player.vx, 0);
+                            if (keys['KeyD'] || keys['ArrowRight']) {
+                                player.wallSliding = true;
+                                player.wallSide = 'right';
+                            }
+                        }
+                    } else {
+                        if (overlapY.side === 'top') {
+                            player.y = platBounds.top - player.height;
+                            player.vy = Math.min(player.vy, 0);
+                            player.grounded = true;
+                            player.doubleJumpAvailable = true;
+                            if (player.dashJumpWindowFrames > 0 && player.dashFramesRemaining <= 0 && !player.dashing) {
+                                player.vy = JUMP_VELOCITY * cheatSettings.jumpMult;
+                                player.vx = player.facingRight ? DASH_SPEED * cheatSettings.speedMult * 0.7 : -DASH_SPEED *
+                                    cheatSettings.speedMult * 0.7;
+                                player.dashJumpWindowFrames = 0;
+                                player.doubleJumpAvailable = true;
+                            }
+                        } else {
+                            player.y = platBounds.bottom;
+                            player.vy = Math.max(player.vy, 0);
+                        }
+                    }
+                }
+
+                if (!player.grounded && player.wallSliding && player.vy > WALL_SLIDE_SPEED) {
+                    player.vy = WALL_SLIDE_SPEED;
+                }
+                if (player.grounded) {
+                    player.wallSliding = false;
+                    player.wallSide = null;
+                    player.jumpsLeft = cheatSettings.maxJumps;
+                }
+            }
+
+            function checkSpikeCollisions() {
+                if (!player.alive) return;
+                if (cheatSettings.god || cheatSettings.fly) return;
+                if (playerInvincibleFrames > 0) return;
+                if (player.dashing) return;
+                const pb = getPlayerBounds();
+                for (const spike of levelData.spikes) {
+                    const sb = { left: spike.x + 4, right: spike.x + spike.width - 4, top: spike.y + 4, bottom: spike.y +
+                            spike.height - 4 };
+                    if (rectsOverlap(pb, sb)) {
+                        killPlayer();
+                        return;
+                    }
+                }
+            }
+
+            function checkOrbCollection() {
+                if (!player.alive) return;
+                const pb = getPlayerBounds();
+                const pcx = player.x + player.width / 2;
+                const pcy = player.y + player.height / 2;
+                for (const orb of levelData.orbs) {
+                    if (orb.collected) continue;
+                    const dx = pcx - (orb.x + GRID_SIZE / 2);
+                    const dy = pcy - (orb.y + GRID_SIZE / 2);
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 22) {
+                        orb.collected = true;
+                    }
+                }
+            }
+
+            function checkBoosterCollisions() {
+                if (!player.alive) return;
+                if (cheatSettings.fly) return;
+                if (!player.grounded) return;
+                const pb = getPlayerBounds();
+                const pbBottom = { left: pb.left + 2, right: pb.right - 2, top: pb.bottom - 4, bottom: pb.bottom + 6 };
+                for (const booster of levelData.boosters) {
+                    const bb = { left: booster.x + 2, right: booster.x + booster.width - 2, top: booster.y, bottom: booster
+                            .y + booster.height };
+                    if (rectsOverlap(pbBottom, bb)) {
+                        player.vy = BOOSTER_LAUNCH_VELOCITY * cheatSettings.jumpMult;
+                        player.grounded = false;
+                        player.doubleJumpAvailable = true;
+                        player.vx += player.facingRight ? 3 : -3;
+                    }
+                }
+            }
+
+            function checkLaserCollisions() {
+                if (!player.alive) return;
+                if (cheatSettings.god || cheatSettings.fly) return;
+                if (playerInvincibleFrames > 0) return;
+                if (player.dashing) return;
+                const laserOn = (Math.floor(globalFrameCount / LASER_CYCLE_FRAMES) % 2) === 0;
+                if (!laserOn) return;
+                const pb = getPlayerBounds();
+                for (const laser of levelData.lasers) {
+                    const lb = { left: laser.x, right: laser.x + laser.width, top: laser.y, bottom: laser.y + laser.height };
+                    if (rectsOverlap(pb, lb)) {
+                        killPlayer();
+                        return;
+                    }
+                }
+            }
+
+            function checkPortalCollision() {
+                if (!player.alive) return;
+                if (victoryActive) return;
+                if (!levelData.portal) return;
+                const pb = getPlayerBounds();
+                const portBounds = {
+                    left: levelData.portal.x,
+                    right: levelData.portal.x + levelData.portal.width,
+                    top: levelData.portal.y,
+                    bottom: levelData.portal.y + levelData.portal.height
+                };
+                if (rectsOverlap(pb, portBounds)) {
+                    triggerVictory();
+                }
+            }
+
+            function handleFlyMovement() {
+                if (!cheatSettings.fly) return;
+                player.vx = 0;
+                player.vy = 0;
+                const flySpeed = 6;
+                if (keys['KeyA'] || keys['ArrowLeft']) player.vx = -flySpeed;
+                if (keys['KeyD'] || keys['ArrowRight']) player.vx = flySpeed;
+                if (keys['KeyW'] || keys['ArrowUp']) player.vy = -flySpeed;
+                if (keys['KeyS'] || keys['ArrowDown']) player.vy = flySpeed;
+
+                player.x += player.vx;
+                player.y += player.vy;
+                player.grounded = false;
+                player.wallSliding = false;
+                player.dashing = false;
+                player.dashFramesRemaining = 0;
+                player.dashTrail = [];
+                player.dashJumpWindowFrames = 0;
+            }
+
+            function updatePlayerPhysics() {
+                if (!player.alive) return;
+                if (cheatSettings.fly) {
+                    handleFlyMovement();
+                    return;
+                }
+
+                if (victoryActive) {
+                    player.vx *= 0.9;
+                    player.vy += GRAVITY * 0.5;
+                    player.x += player.vx;
+                    player.y += player.vy;
+                    return;
+                }
+
+                if (player.dashing) {
+                    if (cheatSettings.infiniteDash && (keys['ShiftLeft'] || keys['ShiftRight'])) {
+                        player.dashFramesRemaining = DASH_FRAMES;
+                    }
+                    player.dashFramesRemaining--;
+                    player.vx = player.dashDirection * DASH_SPEED * cheatSettings.speedMult;
+                    player.vy = 0;
+                    if (globalFrameCount % 2 === 0) {
+                        player.dashTrail.push({ x: player.x, y: player.y, alpha: 0.9 });
+                    }
+                    for (let i = player.dashTrail.length - 1; i >= 0; i--) {
+                        player.dashTrail[i].alpha -= 0.12;
+                        if (player.dashTrail[i].alpha <= 0) player.dashTrail.splice(i, 1);
+                    }
+                    if (player.dashFramesRemaining <= 0) {
+                        player.dashing = false;
+                        player.dashFramesRemaining = 0;
+                        player.dashJumpWindowFrames = DASH_JUMP_WINDOW;
+                        player.vx = player.dashDirection * PLAYER_MAX_SPEED * cheatSettings.speedMult;
+                        player.dashTrail = [];
+                    }
+                    player.x += player.vx;
+                    player.y += player.vy;
+                    const clampedX = Math.max(0, Math.min(player.x, LEVEL_WIDTH - player.width));
+                    if (player.x !== clampedX) {
+                        player.x = clampedX;
+                        player.dashing = false;
+                        player.dashFramesRemaining = 0;
+                        player.vx = 0;
+                        player.dashTrail = [];
+                    }
+                    resolvePlatformCollisions();
+                    if (player.grounded && player.dashing) {
+                        player.dashing = false;
+                        player.dashFramesRemaining = 0;
+                        player.dashTrail = [];
+                    }
+                    return;
+                }
+
+                if (player.dashJumpWindowFrames > 0) {
+                    player.dashJumpWindowFrames--;
+                }
+
+                let moveInput = 0;
+                if (keys['KeyA'] || keys['ArrowLeft']) moveInput = -1;
+                if (keys['KeyD'] || keys['ArrowRight']) moveInput = 1;
+                const currentMaxSpeed = PLAYER_MAX_SPEED * cheatSettings.speedMult;
+                if (moveInput !== 0) {
+                    player.facingRight = moveInput > 0;
+                    player.vx += moveInput * PLAYER_ACCEL;
+                    if (Math.abs(player.vx) > currentMaxSpeed) {
+                        player.vx = moveInput * currentMaxSpeed;
+                    }
+                } else {
+                    player.vx *= PLAYER_FRICTION;
+                    if (Math.abs(player.vx) < 0.15) player.vx = 0;
+                }
+
+                if (player.wallSliding && player.grounded === false) {
+                    player.vy = Math.min(player.vy, WALL_SLIDE_SPEED);
+                    player.doubleJumpAvailable = true;
+                }
+
+                player.vy += GRAVITY;
+                if (player.vy > MAX_FALL_SPEED) player.vy = MAX_FALL_SPEED;
+
+                player.x += player.vx;
+                player.x = Math.max(0, Math.min(player.x, LEVEL_WIDTH - player.width));
+                resolvePlatformCollisions();
+
+                player.y += player.vy;
+                resolvePlatformCollisions();
+
+                if (player.y > INTERNAL_HEIGHT + 60) {
+                    killPlayer();
+                }
+            }
+
+            function handleJump() {
+                if (!player.alive) return;
+                if (cheatSettings.fly) return;
+                if (victoryActive) return;
+                if (player.dashing) return;
+
+                if (player.grounded) {
+                    player.vy = JUMP_VELOCITY * cheatSettings.jumpMult;
+                    player.grounded = false;
+                    player.doubleJumpAvailable = true;
+                    player.jumpsLeft = cheatSettings.maxJumps - 1;
+                    if (player.dashJumpWindowFrames > 0) {
+                        player.vx = player.facingRight ? DASH_SPEED * cheatSettings.speedMult * 0.65 : -DASH_SPEED *
+                            cheatSettings.speedMult * 0.65;
+                        player.dashJumpWindowFrames = 0;
+                    }
+                } else if (player.wallSliding && player.wallSide !== null) {
+                    player.vy = WALL_JUMP_VELOCITY_Y * cheatSettings.jumpMult;
+                    player.vx = player.wallSide === 'left' ? WALL_JUMP_VELOCITY_X : -WALL_JUMP_VELOCITY_X;
+                    player.wallSliding = false;
+                    player.wallSide = null;
+                    player.doubleJumpAvailable = true;
+                    player.jumpsLeft = cheatSettings.maxJumps;
+                    player.facingRight = player.vx > 0;
+                } else if (player.jumpsLeft > 0 && !player.grounded && !player.wallSliding) {
+                    player.vy = DOUBLE_JUMP_VELOCITY * cheatSettings.jumpMult;
+                    player.jumpsLeft--;
+                    player.doubleJumpAvailable = false;
+                    if (player.dashJumpWindowFrames > 0) {
+                        player.vx = player.facingRight ? DASH_SPEED * cheatSettings.speedMult * 0.55 : -DASH_SPEED *
+                            cheatSettings.speedMult * 0.55;
+                        player.dashJumpWindowFrames = 0;
+                    }
+                }
+            }
+
+            function handleDash() {
+                if (!player.alive) return;
+                if (cheatSettings.fly) return;
+                if (victoryActive) return;
+                if (player.dashing && !cheatSettings.infiniteDash) return;
+                player.dashing = true;
+                player.dashFramesRemaining = DASH_FRAMES;
+                player.dashDirection = player.facingRight ? 1 : -1;
+                player.dashTrail = [];
+                player.vy = 0;
+                player.dashJumpWindowFrames = 0;
+            }
+
+            function recordFrame() {
+                if (!player.alive) return;
+                if (victoryActive) return;
+                currentRunPath.push({ x: player.x, y: player.y, facingRight: player.facingRight });
+                runFrameIndex = currentRunPath.length;
+            }
+
+            function getCollectedOrbCount() {
+                return levelData.orbs.filter(o => o.collected).length;
+            }
+
+            function getTotalOrbCount() {
+                return levelData.orbs.length;
+            }
+
+            function getPlayerSpeed() {
+                return Math.abs(player.vx) * 60;
+            }
+
+            function getAPM() {
+                const now = performance.now();
+                inputTimestamps = inputTimestamps.filter(t => now - t < 60000);
+                if (inputTimestamps.length === 0) return 0;
+                const windowSec = Math.min((now - inputTimestamps[0]) / 1000, 60);
+                if (windowSec < 0.5) return inputTimestamps.length * 120;
+                return Math.round(inputTimestamps.length / (windowSec / 60));
+            }
+
+            function recordInput() {
+                inputsThisRun++;
+                inputTimestamps.push(performance.now());
+                if (inputTimestamps.length > 600) inputTimestamps.shift();
+            }
+
+            function updateCamera() {
+                if (gameMode === 'editor') {
+                    cameraX = editorCameraX;
+                    targetCameraX = editorCameraX;
+                } else {
+                    const playerCenterX = player.x + player.width / 2;
+                    targetCameraX = playerCenterX - INTERNAL_WIDTH / 2;
+                    targetCameraX = Math.max(0, Math.min(targetCameraX, LEVEL_WIDTH - INTERNAL_WIDTH));
+                    cameraX += (targetCameraX - cameraX) * 0.15;
+                    if (Math.abs(targetCameraX - cameraX) < 0.3) cameraX = targetCameraX;
+                }
+                cameraX = Math.max(0, Math.min(cameraX, LEVEL_WIDTH - INTERNAL_WIDTH));
+            }
+
+            function screenToWorld(sx, sy) {
+                const canvasRect = canvas.getBoundingClientRect();
+                const scaleX = INTERNAL_WIDTH / canvasRect.width;
+                const scaleY = INTERNAL_HEIGHT / canvasRect.height;
+                const canvasX = (sx - canvasRect.left) * scaleX;
+                const canvasY = (sy - canvasRect.top) * scaleY;
+                const worldX = canvasX + cameraX;
+                const worldY = canvasY;
+                return { x: worldX, y: worldY };
+            }
+
+            function snapToGrid(value) {
+                return Math.floor(value / GRID_SIZE) * GRID_SIZE;
+            }
+
+            function placeAsset(worldX, worldY) {
+                const gx = snapToGrid(worldX);
+                const gy = snapToGrid(worldY);
+                if (gx < 0 || gx >= LEVEL_WIDTH || gy < 0 || gy >= INTERNAL_HEIGHT) return;
+
+                if (selectedAsset === 'platform') {
+                    const exists = levelData.platforms.find(p => p.x === gx && p.y === gy && p.width === GRID_SIZE && p
+                        .height === GRID_SIZE);
+                    if (!exists) {
+                        levelData.platforms.push({ x: gx, y: gy, width: GRID_SIZE, height: GRID_SIZE });
+                    }
+                } else if (selectedAsset === 'spike') {
+                    const exists = levelData.spikes.find(s => s.x === gx && s.y === gy);
+                    if (!exists) {
+                        levelData.spikes.push({ x: gx, y: gy, width: GRID_SIZE, height: GRID_SIZE });
+                    }
+                } else if (selectedAsset === 'orb') {
+                    const exists = levelData.orbs.find(o => o.x === gx && o.y === gy);
+                    if (!exists) {
+                        levelData.orbs.push({ x: gx, y: gy, collected: false });
+                    }
+                } else if (selectedAsset === 'booster') {
+                    const exists = levelData.boosters.find(b => b.x === gx && b.y === gy);
+                    if (!exists) {
+                        levelData.boosters.push({ x: gx, y: gy, width: GRID_SIZE, height: GRID_SIZE });
+                    }
+                } else if (selectedAsset === 'laser') {
+                    const exists = levelData.lasers.find(l => l.x === gx && l.y === gy);
+                    if (!exists) {
+                        levelData.lasers.push({ x: gx, y: gy, width: 90, height: 5 });
+                    }
+                } else if (selectedAsset === 'portal') {
+                    levelData.portal = { x: gx, y: gy, width: 50, height: 50 };
+                }
+                ghostPath = null;
+                bestCompletionFrames = Infinity;
+                saveLevel();
+            }
+
+            function deleteAssetAt(worldX, worldY) {
+                const gx = snapToGrid(worldX);
+                const gy = snapToGrid(worldY);
+                const tolerance = GRID_SIZE;
+
+                levelData.platforms = levelData.platforms.filter(p => {
+                    return !(Math.abs(p.x - gx) < tolerance && Math.abs(p.y - gy) < tolerance);
+                });
+                levelData.spikes = levelData.spikes.filter(s => {
+                    return !(Math.abs(s.x - gx) < tolerance && Math.abs(s.y - gy) < tolerance);
+                });
+                levelData.orbs = levelData.orbs.filter(o => {
+                    return !(Math.abs(o.x - gx) < tolerance && Math.abs(o.y - gy) < tolerance);
+                });
+                levelData.boosters = levelData.boosters.filter(b => {
+                    return !(Math.abs(b.x - gx) < tolerance && Math.abs(b.y - gy) < tolerance);
+                });
+                levelData.lasers = levelData.lasers.filter(l => {
+                    return !(Math.abs(l.x - gx) < tolerance && Math.abs(l.y - gy) < tolerance);
+                });
+                if (levelData.portal && Math.abs(levelData.portal.x - gx) < tolerance && Math.abs(levelData.portal.y -
+                        gy) < tolerance) {
+                    levelData.portal = null;
+                }
+                ghostPath = null;
+                bestCompletionFrames = Infinity;
+                saveLevel();
+            }
+
+            function drawGlowRect(x, y, w, h, color, glowRadius, alpha) {
+                ctx.save();
+                ctx.globalAlpha = alpha || 1;
+                ctx.shadowColor = color;
+                ctx.shadowBlur = glowRadius;
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(x - cameraX, y, w, h);
+                ctx.shadowBlur = 0;
+                ctx.restore();
+            }
+
+            function drawFilledGlowRect(x, y, w, h, fillColor, strokeColor, glowRadius) {
+                ctx.save();
+                ctx.shadowColor = strokeColor;
+                ctx.shadowBlur = glowRadius;
+                ctx.fillStyle = fillColor;
+                ctx.fillRect(x - cameraX, y, w, h);
+                ctx.shadowBlur = 0;
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(x - cameraX, y, w, h);
+                ctx.restore();
+            }
+
+            function drawPlayerShape(px, py, alpha, facingRight, scale) {
+                const s = scale || 1;
+                const cx = px + player.width / 2;
+                const cy = py + player.height / 2;
+                ctx.save();
+                ctx.globalAlpha = alpha || 1;
+                ctx.translate(cx - cameraX, cy);
+                if (!facingRight) ctx.scale(-1, 1);
+                ctx.scale(s, s);
+
+                ctx.shadowColor = '#00ffff';
+                ctx.shadowBlur = 14;
+                ctx.fillStyle = '#0a0a1a';
+                ctx.strokeStyle = '#00ffff';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(-8, -16);
+                ctx.lineTo(10, -6);
+                ctx.lineTo(10, 4);
+                ctx.lineTo(4, 14);
+                ctx.lineTo(-6, 16);
+                ctx.lineTo(-12, 8);
+                ctx.lineTo(-12, -8);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                ctx.fillStyle = '#00ffff';
+                ctx.beginPath();
+                ctx.arc(4, -10, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#00ffff';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(-2, -2);
+                ctx.lineTo(8, -2);
+                ctx.moveTo(0, 4);
+                ctx.lineTo(6, 4);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            function drawGhostPlayer(px, py, alpha, facingRight) {
+                const cx = px + player.width / 2;
+                const cy = py + player.height / 2;
+                ctx.save();
+                ctx.globalAlpha = alpha * 0.5;
+                ctx.translate(cx - cameraX, cy);
+                if (!facingRight) ctx.scale(-1, 1);
+
+                ctx.shadowColor = '#ffffff';
+                ctx.shadowBlur = 8;
+                ctx.fillStyle = 'rgba(255,255,255,0.08)';
+                ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(-8, -16);
+                ctx.lineTo(10, -6);
+                ctx.lineTo(10, 4);
+                ctx.lineTo(4, 14);
+                ctx.lineTo(-6, 16);
+                ctx.lineTo(-12, 8);
+                ctx.lineTo(-12, -8);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.shadowBlur = 0;
+                ctx.restore();
+            }
+
+            function render() {
+                ctx.clearRect(0, 0, INTERNAL_WIDTH, INTERNAL_HEIGHT);
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, INTERNAL_WIDTH, INTERNAL_HEIGHT);
+
+                const bgGradient = ctx.createLinearGradient(0, 0, 0, INTERNAL_HEIGHT);
+                bgGradient.addColorStop(0, '#000005');
+                bgGradient.addColorStop(0.5, '#000010');
+                bgGradient.addColorStop(1, '#000008');
+                ctx.fillStyle = bgGradient;
+                ctx.fillRect(0, 0, INTERNAL_WIDTH, INTERNAL_HEIGHT);
+
+                for (let gx = 0; gx < LEVEL_WIDTH; gx += GRID_SIZE) {
+                    const sx = gx - cameraX;
+                    if (sx > -GRID_SIZE && sx < INTERNAL_WIDTH + GRID_SIZE) {
+                        ctx.strokeStyle = 'rgba(0,255,255,0.03)';
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(sx, 0);
+                        ctx.lineTo(sx, INTERNAL_HEIGHT);
+                        ctx.stroke();
+                    }
+                }
+                for (let gy = 0; gy < INTERNAL_HEIGHT; gy += GRID_SIZE) {
+                    ctx.strokeStyle = 'rgba(0,255,255,0.03)';
+                    ctx.lineWidth = 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(0, gy);
+                    ctx.lineTo(INTERNAL_WIDTH, gy);
+                    ctx.stroke();
+                }
+
+                if (gameMode === 'editor') {
+                    for (let gx = 0; gx < LEVEL_WIDTH; gx += GRID_SIZE) {
+                        const sx = gx - cameraX;
+                        if (sx > -GRID_SIZE && sx < INTERNAL_WIDTH + GRID_SIZE) {
+                            for (let gy = 0; gy < INTERNAL_HEIGHT; gy += GRID_SIZE) {
+                                ctx.strokeStyle = 'rgba(138,43,226,0.15)';
+                                ctx.lineWidth = 0.8;
+                                ctx.strokeRect(sx, gy, GRID_SIZE, GRID_SIZE);
+                            }
+                        }
+                    }
+                }
+
+                for (const plat of levelData.platforms) {
+                    const sx = plat.x - cameraX;
+                    if (sx > -plat.width && sx < INTERNAL_WIDTH + plat.width) {
+                        drawFilledGlowRect(plat.x, plat.y, plat.width, plat.height, '#0a1620', '#00ffff', 8);
+                        ctx.strokeStyle = 'rgba(0,255,255,0.3)';
+                        ctx.lineWidth = 0.6;
+                        ctx.strokeRect(plat.x - cameraX + 3, plat.y + 3, plat.width - 6, plat.height - 6);
+                    }
+                }
+
+                for (const spike of levelData.spikes) {
+                    const sx = spike.x - cameraX;
+                    if (sx > -spike.width && sx < INTERNAL_WIDTH + spike.width) {
+                        ctx.save();
+                        ctx.shadowColor = '#ff007f';
+                        ctx.shadowBlur = 14;
+                        const cx = spike.x + spike.width / 2 - cameraX;
+                        const cy = spike.y + spike.height / 2;
+                        ctx.fillStyle = '#1a0010';
+                        ctx.strokeStyle = '#ff007f';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(cx, cy - spike.height / 2 + 2);
+                        ctx.lineTo(cx + spike.width / 2 - 2, cy + spike.height / 2 - 2);
+                        ctx.lineTo(cx - spike.width / 2 + 2, cy + spike.height / 2 - 2);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.shadowBlur = 0;
+                        ctx.restore();
+                    }
+                }
+
+                for (const orb of levelData.orbs) {
+                    if (orb.collected) continue;
+                    const sx = orb.x - cameraX;
+                    if (sx > -GRID_SIZE && sx < INTERNAL_WIDTH + GRID_SIZE) {
+                        const floatOffset = Math.sin(globalFrameCount * 0.06 + orb.x) * 4;
+                        const ox = orb.x + GRID_SIZE / 2 - cameraX;
+                        const oy = orb.y + GRID_SIZE / 2 + floatOffset;
+                        ctx.save();
+                        ctx.shadowColor = '#00ff00';
+                        ctx.shadowBlur = 16;
+                        ctx.fillStyle = '#003300';
+                        ctx.strokeStyle = '#00ff00';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.arc(ox, oy, 9, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.shadowBlur = 0;
+                        ctx.fillStyle = '#00ff00';
+                        ctx.beginPath();
+                        ctx.arc(ox, oy, 3.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                for (const booster of levelData.boosters) {
+                    const sx = booster.x - cameraX;
+                    if (sx > -booster.width && sx < INTERNAL_WIDTH + booster.width) {
+                        ctx.save();
+                        ctx.shadowColor = '#8a2be2';
+                        ctx.shadowBlur = 14;
+                        const bcx = booster.x + booster.width / 2 - cameraX;
+                        const bcy = booster.y + booster.height / 2;
+                        ctx.fillStyle = '#100520';
+                        ctx.strokeStyle = '#8a2be2';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(bcx, bcy - booster.height / 2 + 3);
+                        ctx.lineTo(bcx + booster.width / 2 - 4, bcy + booster.height / 2 - 3);
+                        ctx.lineTo(bcx - booster.width / 2 + 4, bcy + booster.height / 2 - 3);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.shadowBlur = 0;
+                        const pulse = Math.sin(globalFrameCount * 0.1) * 3;
+                        ctx.fillStyle = '#c084fc';
+                        ctx.beginPath();
+                        ctx.moveTo(bcx, bcy - 6 + pulse);
+                        ctx.lineTo(bcx + 5, bcy + 2 + pulse);
+                        ctx.lineTo(bcx - 5, bcy + 2 + pulse);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                const laserOn = (Math.floor(globalFrameCount / LASER_CYCLE_FRAMES) % 2) === 0;
+                for (const laser of levelData.lasers) {
+                    const sx = laser.x - cameraX;
+                    if (sx > -laser.width && sx < INTERNAL_WIDTH + laser.width) {
+                        ctx.save();
+                        if (laserOn) {
+                            ctx.shadowColor = '#ff3333';
+                            ctx.shadowBlur = 20;
+                            ctx.fillStyle = '#ff1111';
+                            ctx.strokeStyle = '#ff4444';
+                            ctx.lineWidth = 2;
+                        } else {
+                            ctx.shadowColor = 'rgba(255,50,50,0.2)';
+                            ctx.shadowBlur = 4;
+                            ctx.fillStyle = '#331111';
+                            ctx.strokeStyle = 'rgba(255,50,50,0.3)';
+                            ctx.lineWidth = 1;
+                        }
+                        ctx.fillRect(laser.x - cameraX, laser.y, laser.width, laser.height);
+                        ctx.strokeRect(laser.x - cameraX, laser.y, laser.width, laser.height);
+                        ctx.shadowBlur = 0;
+                        ctx.restore();
+                    }
+                }
+
+                if (levelData.portal) {
+                    const psx = levelData.portal.x - cameraX;
+                    if (psx > -levelData.portal.width && psx < INTERNAL_WIDTH + levelData.portal.width) {
+                        const pcx = levelData.portal.x + levelData.portal.width / 2 - cameraX;
+                        const pcy = levelData.portal.y + levelData.portal.height / 2;
+                        const pulseR = 22 + Math.sin(globalFrameCount * 0.08) * 8;
+                        ctx.save();
+                        ctx.shadowColor = '#ffff00';
+                        ctx.shadowBlur = 28;
+                        ctx.fillStyle = 'rgba(30,30,0,0.6)';
+                        ctx.strokeStyle = '#ffff00';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.arc(pcx, pcy, pulseR, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.shadowBlur = 0;
+                        ctx.strokeStyle = '#ffaa00';
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.arc(pcx, pcy, pulseR * 0.6, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.fillStyle = '#ffff88';
+                        ctx.beginPath();
+                        ctx.arc(pcx, pcy, 5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                if (ghostPath && ghostPath.length > 0 && player.alive && !victoryActive && runFrameIndex < ghostPath
+                    .length) {
+                    const ghostFrame = ghostPath[Math.min(runFrameIndex, ghostPath.length - 1)];
+                    drawGhostPlayer(ghostFrame.x, ghostFrame.y, 0.7, ghostFrame.facingRight !== false);
+                }
+
+                if (player.alive && !victoryActive) {
+                    for (const trail of player.dashTrail) {
+                        drawPlayerShape(trail.x, trail.y, trail.alpha * 0.4, player.facingRight, 0.8);
+                    }
+                    drawPlayerShape(player.x, player.y, 1, player.facingRight, 1);
+                } else if (victoryActive) {
+                    const vAlpha = Math.min(1, victoryTimer / 60);
+                    drawPlayerShape(player.x, player.y, vAlpha, player.facingRight, 1 + Math.sin(globalFrameCount * 0.15) *
+                        0.15);
+                } else if (!player.alive && deathFlashAlpha > 0.01) {
+                    drawPlayerShape(player.x, player.y, deathFlashAlpha * 0.5, player.facingRight, 1);
+                }
+
+                if (deathFlashAlpha > 0.01 && !player.alive) {
+                    ctx.fillStyle = 'rgba(255,0,60,' + (deathFlashAlpha * 0.35) + ')';
+                    ctx.fillRect(0, 0, INTERNAL_WIDTH, INTERNAL_HEIGHT);
+                }
+
+                if (victoryActive) {
+                    const vAlpha = Math.min(1, victoryTimer / 40);
+                    ctx.fillStyle = 'rgba(0,0,0,' + (vAlpha * 0.6) + ')';
+                    ctx.fillRect(0, 0, INTERNAL_WIDTH, INTERNAL_HEIGHT);
+                    ctx.save();
+                    ctx.globalAlpha = vAlpha;
+                    ctx.fillStyle = '#ffff00';
+                    ctx.shadowColor = '#ffff00';
+                    ctx.shadowBlur = 30;
+                    ctx.font = 'bold 48px "Courier New", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('VICTORY', INTERNAL_WIDTH / 2, INTERNAL_HEIGHT / 2 - 10);
+                    ctx.shadowBlur = 0;
+                    ctx.font = '14px "Courier New", monospace';
+                    ctx.fillStyle = '#ffaa00';
+                    ctx.fillText('PORTAL REACHED', INTERNAL_WIDTH / 2, INTERNAL_HEIGHT / 2 + 30);
+                    ctx.restore();
+                }
+
+                ctx.fillStyle = '#00ffff';
+                ctx.font = '11px "Courier New", monospace';
+                ctx.textAlign = 'right';
+                ctx.shadowColor = '#00ffff';
+                ctx.shadowBlur = 6;
+                ctx.fillText('SPEED: ' + Math.round(getPlayerSpeed()) + ' px/s', INTERNAL_WIDTH - 16, 22);
+                ctx.fillText('APM: ' + getAPM(), INTERNAL_WIDTH - 16, 40);
+                ctx.fillText('DEATHS: ' + deathCount, INTERNAL_WIDTH - 16, 58);
+                ctx.fillText('ORBS: ' + getCollectedOrbCount() + '/' + getTotalOrbCount(), INTERNAL_WIDTH - 16, 76);
+                if (bestCompletionFrames < Infinity) {
+                    const bestSec = (bestCompletionFrames / 60).toFixed(2);
+                    ctx.fillText('BEST: ' + bestSec + 's', INTERNAL_WIDTH - 16, 94);
+                }
+                ctx.shadowBlur = 0;
+
+                if (gameMode === 'editor') {
+                    ctx.fillStyle = 'rgba(255,0,127,0.9)';
+                    ctx.font = 'bold 13px "Courier New", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.shadowColor = '#ff007f';
+                    ctx.shadowBlur = 10;
+                    ctx.fillText('LEVEL EDITOR ACTIVE', INTERNAL_WIDTH / 2, 22);
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+                    ctx.font = '10px "Courier New", monospace';
+                    ctx.fillText('SCROLL TO PAN | L‑CLICK: ' + selectedAsset.toUpperCase() +
+                        ' | R‑CLICK: DELETE', INTERNAL_WIDTH / 2, 40);
+
+                    const mx = snapToGrid(mouseWorldX);
+                    const my = snapToGrid(mouseWorldY);
+                    if (mouseOnCanvas && mx >= 0 && mx < LEVEL_WIDTH && my >= 0 && my < INTERNAL_HEIGHT) {
+                        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                        ctx.lineWidth = 1.5;
+                        ctx.setLineDash([3, 3]);
+                        ctx.strokeRect(mx - cameraX, my, GRID_SIZE, GRID_SIZE);
+                        ctx.setLineDash([]);
+                    }
+                }
+
+                if (gameMode === 'play' && !player.alive && deathFlashAlpha < 0.05) {
+                    ctx.fillStyle = '#ff007f';
+                    ctx.font = 'bold 16px "Courier New", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.shadowColor = '#ff007f';
+                    ctx.shadowBlur = 12;
+                    ctx.fillText('RESPAWNING...', INTERNAL_WIDTH / 2, INTERNAL_HEIGHT / 2);
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            function gameLoop() {
+                globalFrameCount++;
+
+                if (playerInvincibleFrames > 0) playerInvincibleFrames--;
+
+                if (deathFlashAlpha > 0.01 && !player.alive) {
+                    deathFlashAlpha *= 0.85;
+                    if (deathFlashAlpha < 0.01) deathFlashAlpha = 0;
+                }
+
+                if (victoryActive) {
+                    victoryTimer--;
+                    if (victoryTimer <= 0) {
+                        victoryActive = false;
+                        respawnPlayer();
+                    }
+                }
+
+                updatePlayerPhysics();
+                if (player.alive && !victoryActive && !cheatSettings.fly) {
+                    checkSpikeCollisions();
+                    checkOrbCollection();
+                    checkBoosterCollisions();
+                    checkLaserCollisions();
+                    checkPortalCollision();
+                    recordFrame();
+                }
+                updateCamera();
+                render();
+
+                if (player.alive && !victoryActive) {
+                    if ((keysJustPressed['Space'] || keysJustPressed['KeyW'] || keysJustPressed['ArrowUp'])) {
+                        handleJump();
+                        recordInput();
+                    }
+                    if (keysJustPressed['ShiftLeft'] || keysJustPressed['ShiftRight']) {
+                        handleDash();
+                        recordInput();
+                    }
+                }
+                if (keysJustPressed['KeyR'] && !player.alive && deathFlashAlpha < 0.1) {
+                    respawnPlayer();
+                    deathFlashAlpha = 0;
+                }
+                if (keysJustPressed['KeyR'] && victoryActive) {
+                    victoryActive = false;
+                    victoryTimer = 0;
+                    respawnPlayer();
+                }
+
+                keysJustPressed = {};
+                requestAnimationFrame(gameLoop);
+            }
+
+            function setGameMode(mode) {
+                gameMode = mode;
+                const btnPlay = document.getElementById('btnPlayMode');
+                const btnEditor = document.getElementById('btnEditorMode');
+                const assetGroup = document.getElementById('assetToolGroup');
+                const editorInfo = document.getElementById('editorInfo');
+
+                if (mode === 'play') {
+                    btnPlay.classList.add('active-mode');
+                    btnEditor.classList.remove('active-mode');
+                    assetGroup.style.display = 'none';
+                    editorInfo.style.display = 'none';
+                    respawnPlayer();
+                    deathCount = 0;
+                    inputsThisRun = 0;
+                    inputTimestamps = [];
+                    currentRunPath = [];
+                    runFrameIndex = 0;
+                    victoryActive = false;
+                    victoryTimer = 0;
+                    deathFlashAlpha = 0;
+                    resetOrbsCollectedState();
+                } else {
+                    btnEditor.classList.add('active-mode');
+                    btnPlay.classList.remove('active-mode');
+                    assetGroup.style.display = 'flex';
+                    editorInfo.style.display = 'inline';
+                    player.vx = 0;
+                    player.vy = 0;
+                    player.dashing = false;
+                    player.dashFramesRemaining = 0;
+                    player.dashTrail = [];
+                    victoryActive = false;
+                    victoryTimer = 0;
+                    deathFlashAlpha = 0;
+                    player.alive = true;
+                }
+            }
+
+            function teleportToFinish() {
+                if (levelData.portal) {
+                    player.x = levelData.portal.x;
+                    player.y = levelData.portal.y - player.height;
+                    player.vx = 0;
+                    player.vy = 0;
+                }
+            }
+
+            function collectAllOrbs() {
+                levelData.orbs.forEach(o => o.collected = true);
+                saveLevel();
+            }
+
+            function syncCheatUIFromSliders() {
+                cheatSettings.god = document.getElementById('cheatGod').checked;
+                cheatSettings.fly = document.getElementById('cheatFly').checked;
+                cheatSettings.infiniteDash = document.getElementById('cheatDash').checked;
+                cheatSettings.speedMult = parseFloat(document.getElementById('cheatSpeedMult').value);
+                cheatSettings.jumpMult = parseFloat(document.getElementById('cheatJumpMult').value);
+                document.getElementById('speedMultValue').textContent = cheatSettings.speedMult.toFixed(1) + 'x';
+                document.getElementById('jumpMultValue').textContent = cheatSettings.jumpMult.toFixed(1) + 'x';
+                player.jumpsLeft = cheatSettings.maxJumps;
+                if (cheatSettings.fly) {
+                    player.vy = 0;
+                    player.dashing = false;
+                }
+            }
+
+            function initEventListeners() {
+                window.addEventListener('keydown', (e) => {
+                    if (e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp' || e.code === 'ArrowDown' ||
+                        e.code === 'KeyA' || e.code === 'KeyD' || e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+                        e.preventDefault();
+                    }
+                    if (!keys[e.code]) {
+                        keysJustPressed[e.code] = true;
+                    }
+                    keys[e.code] = true;
+                    if (['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'ArrowUp', 'ShiftLeft',
+                            'ShiftRight'
+                        ].includes(e.code)) {
+                        recordInput();
+                    }
+                });
+
+                window.addEventListener('keyup', (e) => {
+                    keys[e.code] = false;
+                });
+
+                canvas.addEventListener('mousemove', (e) => {
+                    const world = screenToWorld(e.clientX, e.clientY);
+                    mouseWorldX = world.x;
+                    mouseWorldY = world.y;
+                    mouseOnCanvas = true;
+                });
+
+                canvas.addEventListener('mouseleave', () => {
+                    mouseOnCanvas = false;
+                });
+
+                canvas.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    const world = screenToWorld(e.clientX, e.clientY);
+                    mouseWorldX = world.x;
+                    mouseWorldY = world.y;
+                    if (e.button === 0) mouseButtonDown.left = true;
+                    if (e.button === 2) mouseButtonDown.right = true;
+                    if (gameMode === 'editor') {
+                        if (e.button === 0) {
+                            placeAsset(world.x, world.y);
+                        } else if (e.button === 2) {
+                            deleteAssetAt(world.x, world.y);
+                        }
+                    }
+                });
+
+                canvas.addEventListener('mouseup', (e) => {
+                    if (e.button === 0) mouseButtonDown.left = false;
+                    if (e.button === 2) mouseButtonDown.right = false;
+                });
+
+                canvas.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                });
+
+                canvas.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    if (gameMode === 'editor') {
+                        editorCameraX += e.deltaX * 0.8 + e.deltaY * 0.8;
+                        editorCameraX = Math.max(0, Math.min(editorCameraX, LEVEL_WIDTH - INTERNAL_WIDTH));
+                        cameraX = editorCameraX;
+                    }
+                }, { passive: false });
+
+                document.getElementById('btnPlayMode').addEventListener('click', () => setGameMode('play'));
+                document.getElementById('btnEditorMode').addEventListener('click', () => setGameMode('editor'));
+                document.getElementById('btnResetMap').addEventListener('click', () => {
+                    if (confirm('Reset the entire map to default? All custom edits will be lost.')) {
+                        resetToDefaultLevel();
+                    }
+                });
+
+                const assetButtons = document.querySelectorAll('.btn-asset');
+                assetButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        assetButtons.forEach(b => b.classList.remove('selected-asset'));
+                        btn.classList.add('selected-asset');
+                        selectedAsset = btn.getAttribute('data-asset');
+                    });
+                });
+
+                document.getElementById('cheatGod').addEventListener('change', syncCheatUIFromSliders);
+                document.getElementById('cheatFly').addEventListener('change', syncCheatUIFromSliders);
+                document.getElementById('cheatDash').addEventListener('change', syncCheatUIFromSliders);
+                document.getElementById('cheatSpeedMult').addEventListener('input', syncCheatUIFromSliders);
+                document.getElementById('cheatJumpMult').addEventListener('input', syncCheatUIFromSliders);
+                document.getElementById('btnTeleport').addEventListener('click', teleportToFinish);
+                document.getElementById('btnOrbMagnet').addEventListener('click', collectAllOrbs);
+            }
+
+            function init() {
+                loadLevel();
+                respawnPlayer();
+                setGameMode('play');
+                syncCheatUIFromSliders();
+                initEventListeners();
+                updateSaveStatus(true);
+                requestAnimationFrame(gameLoop);
+            }
+
+            init();
+        })();
+    </script>
+</body>
+</html>
